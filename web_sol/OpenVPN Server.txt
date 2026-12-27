@@ -33,7 +33,7 @@ server 10.8.0.0 255.255.255.0
 push "redirect-gateway def1 bypass-dhcp"
 push "dhcp-option DNS 8.8.8.8"
 push "dhcp-option DNS 8.8.4.4"
-push "route 192.168.100.170 255.255.255.255 vpn_gateway"
+push "route 192.168.0.100 255.255.255.255 vpn_gateway"
 ifconfig-pool-persist ipp.txt
 keepalive 10 60
 cipher AES-256-CBC
@@ -69,8 +69,8 @@ sudo ./easyrsa init-pki
 #Construir a CA:
 
 sudo ./easyrsa build-ca
-Enter New CA Key Passphrase:Amauri,007.
-Re-Enter New CA Key Passphrase:Amauri,007.
+Enter New CA Key Passphrase:SUA_SENHA_AQUI
+Re-Enter New CA Key Passphrase:SUA_SENHA_AQUI
 Common Name (eg: your user, host, or server name) [Easy-RSA CA]:HostingAmauri
 
 Your new CA certificate file for publishing is at:
@@ -88,7 +88,7 @@ key: /etc/openvpn/easy-rsa/pki/private/server.key
 sudo ./easyrsa sign-req server server
 Type the word 'yes' to continue, or any other input to abort.
   Confirm request details:yes
-Enter pass phrase for /etc/openvpn/easy-rsa/pki/private/ca.key:Amauri,007.
+Enter pass phrase for /etc/openvpn/easy-rsa/pki/private/ca.key:SUA_SENHA_AQUI
 
 Certificate created at: /etc/openvpn/easy-rsa/pki/issued/server.crt
 
@@ -112,7 +112,7 @@ Type the word 'yes' to continue, or any other input to abort.
   Confirm request details: yes
 
 Using configuration from /etc/openvpn/easy-rsa/pki/easy-rsa-5204.gItEDV/tmp.8iSHuj
-Enter pass phrase for /etc/openvpn/easy-rsa/pki/private/ca.key:Amauri,007.
+Enter pass phrase for /etc/openvpn/easy-rsa/pki/private/ca.key:SUA_SENHA_AQUI
 
 Certificate created at: /etc/openvpn/easy-rsa/pki/issued/client1.crt
 
@@ -121,19 +121,19 @@ Certificate created at: /etc/openvpn/easy-rsa/pki/issued/client1.crt
 
 sudo nano /etc/openvpn/easy-rsa/pki/ca.crt
 -----BEGIN CERTIFICATE-----
-[certificado CA]
+XXXX
 -----END CERTIFICATE-----
 
 
 sudo nano /etc/openvpn/easy-rsa/pki/issued/client1.crt
 -----BEGIN CERTIFICATE-----
-[certificado CA]
+XXXX
 -----END CERTIFICATE-----
 
 
 sudo nano /etc/openvpn/easy-rsa/pki/private/client1.key
 -----BEGIN PRIVATE KEY-----
-[chave privada do cliente]
+XXXX
 -----END PRIVATE KEY-----
 
 
@@ -144,30 +144,30 @@ crie um arquivo no seu comcupador com este nome conneta.ovpn
 client
 dev tun
 proto udp
-remote 192.168.100.170 1194
+remote 192.168.0.100 1194
 resolv-retry infinite
 nobind
 persist-key
 persist-tun
 <ca>
 -----BEGIN CERTIFICATE-----
-[certificado CA]
+XXXX
 -----END CERTIFICATE-----
 </ca>
 <cert>
 -----BEGIN CERTIFICATE-----
-[certificado do cliente]
+XXXX
 -----END CERTIFICATE-----
 </cert>
 <key>
 -----BEGIN PRIVATE KEY-----
-[chave privada do cliente]
+XXXX
 -----END PRIVATE KEY-----
 </key>
 key-direction 1
 <tls-auth>
 -----BEGIN OpenVPN Static key V1-----
-[chave privada do server]
+XXXX
 -----END OpenVPN Static key V1-----
 </tls-auth>
 
